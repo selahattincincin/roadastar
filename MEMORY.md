@@ -114,3 +114,24 @@ Bu fark render ayarından gelir; görsel kaliteyi değiştirmeden düşürüleme
   yalnızca çerçeve kodundaysa (ör. VFX → `MTLSimDevice`) gerçek cihazda `-memoryProbe` ile doğrula.
 - **Yeni ekran ya da bölge eklenince:** `scripts/measure_memory.sh`'a senaryo, `testMemoryAcrossRepeatedNavigation`'a durak ekle;
   ölçüm sonucunu bu belgedeki tabloya işle.
+
+## Bellek trafiği (geçici ayırmalar) — 16.11.2026, Si-Fi (iPhone 16 Pro), xctrace Leaks/Allocations
+Soru: sürüşte saniyede ~260 bin geçici ayırma (çoğu 48 bayt) nereden geliyor?
+
+| Koşul (20 sn) | Geçici ayırma | 48 bayt |
+|---|---|---|
+| Debug, sürüş | 5,79 M | 3,02 M |
+| Debug, oyun güncellemesi donuk (`-freezeWorld`) | 7,16 M | 3,69 M |
+| Debug, donuk + sahne gizli (`-emptyScene`) | 6,67 M | 3,72 M |
+| Debug, ses sentezi atlanıyor (`-muteSynth`) | 4,01 M | 0,70 M |
+| İyileştirme açık (`SWIFT_OPTIMIZATION_LEVEL=-O`), sürüş | 3,07 M | 0,15 M |
+| İyileştirme açık + `-muteSynth` | 3,17 M | 0,16 M |
+
+60 sn'lik Debug ölçümlerinde parçacıklar kapalıyken (`-noParticles`) 18,6 M, HUD gizliyken 16,5 M, menüde 16,5 M (temel 16,3 M): hiçbiri kaynak değil.
+Artış doğrusal (20/60/120 sn: 5,8 / 16,3 / 31,5 M), yani kare/saniye başına sabit bir maliyet.
+
+**Sonuç:** 48 baytlık ayırmaların kaynağı ses sentezinin örnek başına döngüleri (`Mixer.render`, `EngineVoice`, `MusicVoice`), ama **yalnızca
+iyileştirmesiz (Debug) derlemede**; iyileştirme açıkken %95'i kayboluyor ve sentezi susturmak fark yaratmıyor. Yayın derlemesini etkilemez.
+İşlemci örneklemesinden (Time Profiler) "parçacıklar" ve "HUD" diye çıkarılan ilk sonuç yanlıştı: örnekleme payları ayırma sayısını göstermez;
+kaynak ancak tek tek kapatma deneyleriyle bulundu. Ölçüm bayrakları (hepsi yalnızca Debug): `-noParticles`, `-freezeWorld`, `-emptyScene`, `-muteSynth`.
+İyileştirilmiş derlemede kalan ~150 bin/sn'nin kaynağı araştırılmadı.

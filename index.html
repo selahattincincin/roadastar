@@ -182,13 +182,12 @@
     <div class="wrap">
       <h2 class="big">Just a game.</h2>
       <ul class="nope">
-        <li><s>Ads</s></li>
+        <li><s>Forced ads</s></li>
         <li><s>In-app purchases</s></li>
         <li><s>Subscriptions</s></li>
         <li><s>Accounts</s></li>
-        <li><s>Tracking</s></li>
       </ul>
-      <p class="sub">Everything runs on your iPhone, even in airplane mode. The only online feature is the optional Game Center leaderboard.</p>
+      <p class="sub">Everything runs on your iPhone, even in airplane mode. The online extras are optional: the Game Center leaderboard, your progress in your own iCloud and a short ad you can choose to watch to continue a run.</p>
     </div>
   </section>
 
@@ -236,7 +235,11 @@
       </details>
       <details>
         <summary>How do I change the language, sound or vibration?</summary>
-        <p>Tap the profile button at the top left of the main menu. Switch between System, Türkçe and English, turn sound on or off, set engine and effects volume separately, or turn vibration off. The speaker button at the top right mutes everything in one tap.</p>
+        <p>Tap the profile button at the top left of the main menu. Switch between System, Türkçe and English, turn sound on or off, set engine and effects volume separately, turn the announcer voice off or turn vibration off. The speaker button at the top right mutes everything in one tap.</p>
+      </details>
+      <details>
+        <summary>Who is the voice calling out GO and ROCKET MODE?</summary>
+        <p>From version 1.4 an announcer calls out the big moments: GO, ROCKET MODE, STAR MODE, new records, streaks and the name of each world. It speaks Turkish when the game is in Turkish and English otherwise. Turn it off in <strong>Profile › Sound › Announcer voice</strong>. The voice is machine-generated (Supertonic 3) and plays from clips inside the app; nothing is sent anywhere.</p>
       </details>
       <details>
         <summary>I can't hear anything</summary>
@@ -247,12 +250,16 @@
         <p>Yes. Open your profile, edit the name and tap <strong>Save</strong>. Letters, digits and underscores, 3 to 14 characters. The number after your name stays the same.</p>
       </details>
       <details>
+        <summary>I closed the app in the middle of a run. Is it lost?</summary>
+        <p>No, from version 1.4. When you pause, take a call or leave the app, the run is saved on your iPhone. Open Roadastar within 24 hours and it comes back on the <strong>PAUSED</strong> card; tap <strong>RESUME</strong> and the road moves again after a 3-2-1 countdown. The tutorial is not saved.</p>
+      </details>
+      <details>
         <summary>Where is my best score kept?</summary>
         <p>On your iPhone and — from version 1.1, if you are signed in to iCloud — in your own iCloud account, so coins, best score, paints and achievements come back on a new iPhone or after reinstalling. There is no account and nothing is sent to us. See the <a href="privacy.html">privacy policy</a>.</p>
       </details>
       <details>
         <summary>What are S coins, the garage and Revive?</summary>
-        <p>Achievements and missions pay out <strong>S coins</strong>. In the <strong>Garage</strong> you spend them on paints (1,000 S each; Pearl White is free) and on <strong>Revive</strong> (100 S): after a crash you have 5 seconds to use it, the road is cleared and you keep your score and distance, once per run. There is nothing to buy with real money.</p>
+        <p>Every run pays <strong>S coins</strong>: 1 S per 200 m, gold coins on the road (+5 S), plus achievements, daily quests and check-ins. In the <strong>Garage</strong> you spend them on paints (2,000 S each; Pearl White is free), start items (Start Revive 80 S, Coin Double 40 S, Head Start 40 S) and <strong>Revive</strong> (200 S): after a crash you have 5 seconds to use it, the road is cleared and you keep your score and distance, once per run. There is nothing to buy with real money.</p>
       </details>
       <details>
         <summary>How does the Game Center ranking work?</summary>
@@ -272,11 +279,62 @@
       </details>
 
       <h3 class="mid">Report a problem</h3>
-      <p>Crash, stutter or something that looks wrong? Email what happened and what you expected. Roadastar has no analytics and sends no crash reports — your message is the only way a bug gets found.</p>
+      <p>Crash, stutter or something that looks wrong? Email what happened and what you expected. Roadastar has no analytics or crash reporting of its own — your message is the only way a bug reaches us.</p>
 
       <h3 class="mid" id="version-history">Version history</h3>
       <details class="release">
-        <summary><span class="ver">1.3</span> Hatay coast <em class="tag">Coming soon</em> <span class="date">November 2026</span></summary>
+        <summary><span class="ver">1.4</span> Announcer <em class="tag">Coming soon</em> <span class="date">November 2026</span></summary>
+        <div class="changes">
+          <div>
+            <h4>Announcer</h4>
+            <ul>
+              <li>An announcer calls out GO, ROCKET MODE, STAR MODE, LUDICROUS, HEAD START and every new record</li>
+              <li>The fourth and fifth lanes opening, streaks of ×10, ×25 and ×50, and the name of each world as you drive in</li>
+              <li>Speaks Turkish when the game is in Turkish, English otherwise; switch it off in Profile › Sound › Announcer voice</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Music and sound</h4>
+            <ul>
+              <li>The music builds with your streak: drums at ×10, snare and hi-hats at ×25, a high arpeggio at ×50</li>
+              <li>The music dips while the announcer speaks</li>
+              <li>Livelier effects: AIR cells, S coins and near misses vary in pitch, a whistle for NEAR MISS and a double beep when AIR runs low</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Resume</h4>
+            <ul>
+              <li>A call or closing the app no longer ends your run: it comes back on the PAUSED card, for up to 24 hours</li>
+              <li>RESUME counts down 3-2-1 before the road moves again</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Screens</h4>
+            <ul>
+              <li>Refreshed Garage, Controls and pilot sign-up screens with a new sticker look</li>
+              <li>Your S coin balance in the menu and on the results card</li>
+            </ul>
+          </div>
+          <div>
+            <h4>S coins</h4>
+            <ul>
+              <li>Rebalanced rewards and prices: 1 S per 200 m and 35 or 45 S per quest; paints 2,000 S, Revive 200 S, Start Revive 80 S, Coin Double and Head Start 40 S each</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Fixes</h4>
+            <ul>
+              <li>Leaving a run from the pause menu keeps your coins and record</li>
+              <li>The 5 km skipped by HEAD START no longer count toward coins, quests and achievements</li>
+              <li>The continue offer appears only after the first kilometre</li>
+              <li>The leaderboard no longer opens on top of a run</li>
+              <li>Reduce Motion also turns off the ROCKET shake, edge flashes and speed vignette; HUD text is at least 12 pt</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+      <details class="release">
+        <summary><span class="ver">1.3</span> Hatay coast <em class="tag">On the App Store</em> <span class="date">13 November 2026</span></summary>
         <div class="changes">
           <div>
             <h4>What's new</h4>
@@ -489,12 +547,12 @@
           <div>
             <h4>Garage</h4>
             <ul>
-              <li>Six paints: Pearl White is free, the rest cost 1,000 S; the car turns in front of you while you pick</li>
-              <li>Revive for 100 S: after a crash you have 5 seconds to clear the road and keep your score, once per run</li>
+              <li>Six paints: Pearl White is free, the rest cost 2,000 S; the car turns in front of you while you pick</li>
+              <li>Revive for 200 S: after a crash you have 5 seconds to clear the road and keep your score, once per run</li>
               <li>Menu links: How to play, Controls, Achievements, Garage and Ranking</li>
               <li>Welcome gift: one free Revive</li>
-              <li>Start items: Start Revive (30 S, auto-revive at your first crash), Coin Double (20 S) and Head Start (10 S: start 5 km ahead at 100,000 points); pick them on the START ITEMS card after PLAY</li>
-              <li>1 S per 100 m at the end of every run, shown on the results card</li>
+              <li>Start items: Start Revive (80 S, auto-revive at your first crash), Coin Double (40 S) and Head Start (40 S: start 5 km ahead at 100,000 points); pick them on the START ITEMS card after PLAY</li>
+              <li>1 S per 200 m at the end of every run, shown on the results card</li>
               <li>Crash dialog like the site's REVIVE? card</li>
             </ul>
           </div>
